@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | InstaCheck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-black text-white">
+
+    <!-- Header & Search -->
+    <!-- Header & Search -->
+    <nav class="fixed top-0 w-full z-50 glass py-4 px-4 md:px-12">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex justify-between items-center w-full md:w-auto">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-ig-gradient flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold font-poppins tracking-tight hidden sm:block">InstaCheck</span>
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row w-full md:w-auto items-center gap-3">
+                <div class="relative w-full md:w-80 group">
+                    <input type="text" id="search-input" placeholder="Search username..."
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-12 py-3 focus:outline-none focus:border-pink-500/50 transition-all text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5 text-secondary absolute left-4 top-1/2 -translate-y-1/2" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button id="sort-btn"
+                        class="flex-1 sm:flex-none p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors flex justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-secondary" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+                        </svg>
+                    </button>
+                    <button id="export-btn"
+                        class="flex-[2] sm:flex-none btn-ig px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span class="whitespace-nowrap">Export CSV</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 z-[60] flex flex-col items-center justify-center gap-8 -translate-y-full transition-transform duration-500 md:hidden">
+        <button id="close-menu-btn" class="absolute top-6 right-6 p-2 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="index.html" class="text-3xl font-bold hover:text-pink-500 transition-colors">Home</a>
+        <a href="index.html#how-it-works" class="text-3xl font-bold hover:text-pink-500 transition-colors">How it
+            Works</a>
+        <a href="upload.html" class="text-3xl font-bold hover:text-pink-500 transition-colors">Analyze Again</a>
+    </div>
+
+    <main class="min-h-screen pt-48 md:pt-36 pb-20 px-4 md:px-8 max-w-6xl mx-auto">
+        <!-- Stats Stats -->
+        <div id="stats-container" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12 animate-fade-in">
+            <div class="glass p-6 rounded-2xl">
+                <p class="text-xs text-secondary uppercase tracking-widest mb-1">Following</p>
+                <h4 id="stat-following" class="text-3xl font-bold">0</h4>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+                <p class="text-xs text-secondary uppercase tracking-widest mb-1">Followers</p>
+                <h4 id="stat-followers" class="text-3xl font-bold">0</h4>
+            </div>
+            <div class="bg-pink-500/10 border border-pink-500/30 p-6 rounded-2xl">
+                <p class="text-xs text-pink-500 uppercase tracking-widest mb-1 font-bold">Not Follback</p>
+                <h4 id="stat-not-follback" class="text-3xl font-bold text-pink-500">0</h4>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+                <p class="text-xs text-secondary uppercase tracking-widest mb-1">Sync Rate</p>
+                <h4 id="stat-sync" class="text-3xl font-bold">0%</h4>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-8 animate-fade-in delay-1">
+            <button
+                class="filter-chip active px-6 py-2 rounded-full border border-pink-500 bg-pink-500/10 text-pink-500 text-sm font-semibold">All
+                Non-Followers</button>
+        </div>
+
+        <!-- Result Grid -->
+        <div id="results-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in delay-2">
+            <!-- Results populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden flex-col items-center justify-center py-20 text-center">
+            <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-secondary" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">No accounts found</h3>
+            <p class="text-secondary">Try searching for a different username or check your files.</p>
+        </div>
+
+        <!-- Load More / Pagination -->
+        <div class="mt-16 text-center">
+            <p id="showing-count" class="text-xs text-secondary mb-4 italic">Showing 0 of 0 accounts</p>
+            <button id="load-more-btn"
+                class="hidden glass px-8 py-3 rounded-xl text-sm font-bold hover:bg-white/10 transition-all">Load More
+                Accounts</button>
+        </div>
+    </main>
+
+    <script src="assets/js/analyzer.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('-translate-y-full');
+        });
+
+        const closeMenu = () => {
+            mobileMenu.classList.add('-translate-y-full');
+        };
+
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenuLinks.forEach(link => link.addEventListener('click', closeMenu));
+    </script>
+    <script>
+        // Trigger results display on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.initResults === 'function') {
+                window.initResults();
+            }
+        });
+    </script>
+</body>
+
+</html>

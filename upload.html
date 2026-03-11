@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Data | InstaCheck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-black text-white">
+
+    <nav class="fixed top-0 w-full z-50 glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-ig-gradient flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+            </div>
+            <span class="text-xl font-bold font-poppins tracking-tight">InstaCheck</span>
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 z-[60] flex flex-col items-center justify-center gap-8 -translate-y-full transition-transform duration-500 md:hidden">
+        <button id="close-menu-btn" class="absolute top-6 right-6 p-2 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="index.html" class="text-3xl font-bold hover:text-pink-500 transition-colors">Home</a>
+        <a href="index.html#how-it-works" class="text-3xl font-bold hover:text-pink-500 transition-colors">How it
+            Works</a>
+        <a href="upload.html" class="text-3xl font-bold hover:text-pink-500 transition-colors">Analyze Now</a>
+    </div>
+
+    <main class="min-h-screen pt-32 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-12 animate-fade-in">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Upload Your Data</h1>
+            <p class="text-secondary text-sm sm:text-base max-w-lg mx-auto">Upload the JSON files exported from
+                Instagram to start the
+                analysis.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 animate-fade-in delay-1">
+            <!-- Followers Upload -->
+            <div class="upload-container">
+                <label for="followers-file" class="block text-sm font-medium mb-3 text-secondary">1. Followers
+                    Data</label>
+                <div id="followers-drop"
+                    class="upload-area h-64 rounded-2xl flex flex-col items-center justify-center p-6 text-center cursor-pointer group relative">
+                    <input type="file" id="followers-file" class="hidden" accept=".json,.html" multiple>
+                    <div
+                        class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-secondary group-hover:text-pink-500"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </div>
+                    <p class="text-sm font-semibold mb-1">Click or Drag followers file(s)</p>
+                    <p class="text-xs text-secondary">You can select multiple JSON/HTML files</p>
+                    <div id="followers-status"
+                        class="mt-4 hidden px-4 py-2 rounded-lg bg-green-500/10 text-green-500 text-xs font-bold border border-green-500/20">
+                        Files Loaded ✓
+                    </div>
+                </div>
+            </div>
+
+            <!-- Following Upload -->
+            <div class="upload-container">
+                <label for="following-file" class="block text-sm font-medium mb-3 text-secondary">2. Following
+                    Data</label>
+                <div id="following-drop"
+                    class="upload-area h-64 rounded-2xl flex flex-col items-center justify-center p-6 text-center cursor-pointer group">
+                    <input type="file" id="following-file" class="hidden" accept=".json,.html" multiple>
+                    <div
+                        class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-secondary group-hover:text-pink-500"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </div>
+                    <p class="text-sm font-semibold mb-1">Click or Drag following file</p>
+                    <p class="text-xs text-secondary">JSON or HTML from your Instagram export</p>
+                    <div id="following-status"
+                        class="mt-4 hidden px-4 py-2 rounded-lg bg-green-500/10 text-green-500 text-xs font-bold border border-green-500/20">
+                        File Ready ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center animate-fade-in delay-2">
+            <button id="analyze-btn" disabled
+                class="opacity-50 pointer-events-none btn-ig px-12 py-4 rounded-xl text-lg font-bold w-full md:w-auto shadow-2xl">
+                Start Analyzing
+            </button>
+            <p id="error-msg" class="text-red-500 text-sm mt-4 hidden">Please upload both files correctly.</p>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mt-24 glass rounded-3xl p-8 animate-fade-in delay-3">
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-500" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Precise Instructions
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8 text-sm text-secondary leading-relaxed">
+                <div>
+                    <h4 class="text-white font-semibold mb-2">How to get these files?</h4>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li>Open Instagram on your computer/phone.</li>
+                        <li>Go to <strong>Settings</strong> > <strong>Your Activity</strong>.</li>
+                        <li>Click <strong>Download your information</strong>.</li>
+                        <li>Select <strong>Download or transfer information</strong>.</li>
+                        <li>Choose <strong>Some of your information</strong>.</li>
+                        <li>Check <strong>Followers and following</strong>.</li>
+                        <li>Select <strong>Download to device</strong>.</li>
+                        <li>Change Format to <strong>JSON</strong> and quality to <strong>Low</strong> (for speed).</li>
+                        <li>Click <strong>Create Files</strong> and wait for the email.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-2">Security Note</h4>
+                    <p>We do not see, store, or transmit your Instagram data. The analysis happens entirely inside your
+                        browser's memory. Once you refresh or close this tab, the data is gone.</p>
+                    <div class="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
+                        <p class="text-xs italic">"This website is legally compliant with Instagram's terms as it uses
+                            data provided by the user through official channels and does not automate any actions on the
+                            platform."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/analyzer.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('-translate-y-full');
+        });
+
+        const closeMenu = () => {
+            mobileMenu.classList.add('-translate-y-full');
+        };
+
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenuLinks.forEach(link => link.addEventListener('click', closeMenu));
+    </script>
+</body>
+
+</html>
